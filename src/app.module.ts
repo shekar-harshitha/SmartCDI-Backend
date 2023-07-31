@@ -27,7 +27,7 @@ import { AuthModule } from './auth/auth.module';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        synchronize: true,
+        synchronize: true, //for development purpose
         entities: [User],
         autoLoadEntities: true,
       }),
