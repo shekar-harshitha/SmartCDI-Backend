@@ -1,0 +1,52 @@
+import { ConflictException, Inject, Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { User } from './entities/user.entity';
+import { Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
+import { LoggerService } from '../logger.service';
+import { CreateUserDto } from './dto/create-user.dto';
+
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+    @Inject(LoggerService) private logger: LoggerService,
+  ) {}
+
+  async create(createUserDto: CreateUserDto) {
+    this.logger.log(`In User Service create user ${createUserDto.username}`);
+    try {
+      const user = await this.findOneByUserName(createUserDto.username);
+      if (user) {
+        throw new ConflictException();
+      }
+      createUserDto.password = await bcrypt.hash(createUserDto.password, 10);
+      return await this.userRepository.save(createUserDto);
+    } catch (error) {
+      this.logger.error(
+        `In User Service Error creating user: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+  }
+
+
+  async findOneByUserName(username: string): Promise<User> {
+    this.logger.log(`In User Service findOneByUserName ${username}`);
+    try {
+      return await this.userRepository.findOne({
+        where: {
+          username,
+        },
+      });
+    } catch (error) {
+      this.logger.error(
+        `In User Service Error findOneByUserName retrieving user: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+  }
+}
