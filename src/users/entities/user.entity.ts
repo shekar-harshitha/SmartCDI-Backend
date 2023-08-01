@@ -1,10 +1,18 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import { Entity, Column, PrimaryColumn, BeforeInsert } from 'typeorm';
 import { Role } from './role.enum';
+import { v4 as uuid } from 'uuid';
 
 @Entity()
 export class User {
-  @PrimaryGeneratedColumn()
-  id: number;
+  @PrimaryColumn()
+  id: string;
+
+  @BeforeInsert()
+  generateID() {
+    if (!this.id) {
+      this.id = uuid();
+    }
+  }
 
   @Column()
   uniqueId: string;

@@ -22,7 +22,9 @@ export class UsersService {
         throw new ConflictException();
       }
       createUserDto.password = await bcrypt.hash(createUserDto.password, 10);
-      return await this.userRepository.save(createUserDto);
+      return await this.userRepository.save(
+        this.userRepository.create(createUserDto),
+      );
     } catch (error) {
       this.logger.error(
         `In User Service Error creating user: ${error.message}`,
@@ -31,7 +33,6 @@ export class UsersService {
       throw new Error(error.message);
     }
   }
-
 
   async findOneByUserName(username: string): Promise<User> {
     this.logger.log(`In User Service findOneByUserName ${username}`);
