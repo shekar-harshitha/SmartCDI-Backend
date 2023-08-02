@@ -62,6 +62,7 @@ export class AuthController {
       return await this.authService.signPayload(
         user.username,
         userResponse.role,
+        userResponse.id,
       );
     } catch (error) {
       this.logger.error(

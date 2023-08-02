@@ -50,4 +50,24 @@ export class UsersService {
       throw new Error(error.message);
     }
   }
+
+  
+  async fetchAssigneeId(role: string): Promise<string> {
+    this.logger.log(`In Patient Service fetchAssigneeId By role ${role}`);
+    try {
+      const data =  await this.userRepository.findOne({
+        where: {
+          role,
+        },
+      });
+      const assigneeId = data.id;
+      return assigneeId;
+    } catch (error) {
+      this.logger.error(
+        `In User Service Error findOneByUserName retrieving user: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+  }
 }
