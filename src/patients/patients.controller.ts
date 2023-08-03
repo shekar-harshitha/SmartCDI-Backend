@@ -10,12 +10,13 @@ import {
   Body,
   UseInterceptors,
   UploadedFile,
+  Query,
 } from '@nestjs/common';
 import { LoggerService } from '../logger.service';
 import { PatientsService } from './patients.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { CreatePatientDto } from './dto/create-patient.dto';
+import { CreatePatientDto, PatientDetailDto } from './dto/create-patient.dto';
 import { UsersService } from 'src/users/users.service';
 
 @Controller('patient')
@@ -28,12 +29,12 @@ export class PatientController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAllPatients(@Req() req: any) {
+  findAllPatients(@Req() req: any, @Query() query:PatientDetailDto) {
     try {
       this.logger.log(
         `In Patient Controller findAllPatients asigned to that user id ${req.user.id}`,
       );
-      return this.patientsService.findPatientsByUserId(req.user.id);
+      return this.patientsService.findPatientsByUserId(req.user.id, {...query});
     } catch (error) {
       this.logger.error(
         `In Patient Controller error findAllPatients: ${error.message}`,

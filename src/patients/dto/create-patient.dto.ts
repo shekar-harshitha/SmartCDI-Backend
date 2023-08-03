@@ -37,3 +37,7 @@ export class CreatePatientDto {
   @IsNotEmpty()
   assignedId: string;
 }
+
+export class PatientDetailDto {
+  patientId: string;
+}
