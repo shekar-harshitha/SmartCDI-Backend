@@ -40,10 +40,13 @@ export class PatientsService {
     return data;
   }
 
-  async findPatientsByUserId(): Promise<Patient[]> {
-    this.logger.log(`In Patient Service findByUserId `);
+  async findPatientsByUserId(assignedId: string): Promise<Patient[]> {
+    this.logger.log(`In Patient Service findByUserId ${assignedId}`);
     try {
       return await this.patientRepository.find({
+        where: {
+          assignedId
+        },
         select: ['id', 'fullname', 'AWV', 'pcpName', 'providerName'],
       });
     } catch (error) {

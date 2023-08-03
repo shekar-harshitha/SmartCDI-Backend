@@ -28,15 +28,15 @@ export class PatientController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAllPatients() {
+  findAllPatients(@Req() req: any) {
     try {
       this.logger.log(
-        `In Patient Controller findAllPatients asigned to that user id`,
+        `In Patient Controller findAllPatients asigned to that user id ${req.user.id}`,
       );
-      return this.patientsService.findPatientsByUserId();
+      return this.patientsService.findPatientsByUserId(req.user.id);
     } catch (error) {
       this.logger.error(
-        `In Patient Controller error findAllPatients`,
+        `In Patient Controller error findAllPatients: ${error.message}`,
         error.stack,
       );
       throw new HttpException(
