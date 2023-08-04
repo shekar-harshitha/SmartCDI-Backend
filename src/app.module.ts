@@ -6,8 +6,8 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { LoggerService } from './logger.service';
 import { User } from './users/entities/user.entity';
-import { AuthService } from './auth/auth.service';
 import { UsersModule } from './users/users.module';
+import { PatientsModule } from './patients/patients.module';
 import { AuthModule } from './auth/auth.module';
 
 @Module({
@@ -17,6 +17,7 @@ import { AuthModule } from './auth/auth.module';
       isGlobal: true,
     }),
     UsersModule,
+    PatientsModule,
     AuthModule,
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],

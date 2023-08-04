@@ -34,12 +34,13 @@ export class AuthService {
     }
   }
 
-  async signPayload(username: string, role: string): Promise<any> {
+  async signPayload(username: string, role: string, id: string): Promise<any> {
     try {
       return {
         access_token: await this.jwtService.sign({
           user: username,
           role: role,
+          id: id,
         }),
       };
     } catch (error) {
