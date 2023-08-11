@@ -8,6 +8,7 @@ import { LoggerService } from './logger.service';
 import { User } from './users/entities/user.entity';
 import { UsersModule } from './users/users.module';
 import { PatientsModule } from './patients/patients.module';
+import { VitalsModule } from './vitals/vitals.module';
 import { AuthModule } from './auth/auth.module';
 
 @Module({
@@ -18,6 +19,7 @@ import { AuthModule } from './auth/auth.module';
     }),
     UsersModule,
     PatientsModule,
+    VitalsModule,
     AuthModule,
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
