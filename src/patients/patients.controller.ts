@@ -29,12 +29,14 @@ export class PatientController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAllPatients(@Req() req: any, @Query() query:PatientDetailDto) {
+  findAllPatients(@Req() req: any, @Query() query: PatientDetailDto) {
     try {
       this.logger.log(
         `In Patient Controller findAllPatients asigned to that user id ${req.user.id}`,
       );
-      return this.patientsService.findPatientsByUserId(req.user.id, {...query});
+      return this.patientsService.findPatientsByUserId(req.user.id, {
+        ...query,
+      });
     } catch (error) {
       this.logger.error(
         `In Patient Controller error findAllPatients: ${error.message}`,
@@ -58,17 +60,19 @@ export class PatientController {
         file.buffer.toString().trim(),
       );
       const assigneeId = await this.usersService.fetchAssigneeId('cdi');
-      const createPatientDtoArray: CreatePatientDto[] = patientData.map((data) => ({
-        fullname: data.fullname,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        dob: data.dob,
-        pcpName: data.pcpName,
-        pcpNpi: data.pcpNpi,
-        providerName: data.providerName,  
-        AWV: data.AWV,
-        assignedId: assigneeId
-      }));
+      const createPatientDtoArray: CreatePatientDto[] = patientData.map(
+        (data) => ({
+          fullname: data.fullname,
+          firstName: data.firstName,
+          lastName: data.lastName,
+          dob: data.dob,
+          pcpName: data.pcpName,
+          pcpNpi: data.pcpNpi,
+          providerName: data.providerName,
+          AWV: data.AWV,
+          assignedId: assigneeId,
+        }),
+      );
       await this.patientsService.uploadPatientDetail(createPatientDtoArray);
       return { message: 'CSV data uploaded to the database successfully.' };
     } catch (error) {
