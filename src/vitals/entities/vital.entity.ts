@@ -42,9 +42,6 @@ export class Vital {
   bmi: number;
 
   @Column()
-  phase: string;
-
-  @Column()
   current: string;
 
   @Column()
@@ -52,9 +49,6 @@ export class Vital {
 
   @Column()
   createdBy: string;
-
-  @Column()
-  assignedId: string;
 
   @CreateDateColumn()
   createdDate: Date;

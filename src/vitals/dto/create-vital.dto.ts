@@ -26,8 +26,6 @@ export class CreateVitalDto {
 
   bmi: number;
 
-  phase: string;
-
   current: string;
 
   @IsDefined()
@@ -35,6 +33,4 @@ export class CreateVitalDto {
   patientId: string;
 
   createdBy: string;
-
-  assignedId: string;
 }
