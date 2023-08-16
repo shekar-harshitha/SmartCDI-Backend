@@ -30,8 +30,8 @@ export class PatientController {
   @UseGuards(JwtAuthGuard)
   @Get()
   findAllPatients(@Req() req: any, @Query() query: PatientDetailDto,
-  @Query('orderBy') orderBy: 'fullName' | 'AWV' = 'fullName', // Order by full name by default
-  @Query('order') order: 'asc' | 'desc' = 'asc', // Order in ascending by default
+  @Query('orderBy') orderBy: 'fullName' | 'AWV' = 'fullName',
+  @Query('order') order: 'asc' | 'desc' = 'asc', 
 ) {
     try {
       this.logger.log(

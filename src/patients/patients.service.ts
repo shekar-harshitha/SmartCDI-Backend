@@ -15,7 +15,7 @@ export class PatientsService {
     @InjectRepository(Patient)
     private readonly patientRepository: Repository<Patient>,
     @Inject(LoggerService) private logger: LoggerService,
-  ) {}
+  ) { }
 
   // General csv file parser
   async csvFileParser(fileData: string): Promise<any[]> {
@@ -43,8 +43,8 @@ export class PatientsService {
   async findPatientsByUserId(assignedId: string, query): Promise<Patient[]> {
     this.logger.log(`In Patient Service findByUserId ${assignedId}`);
     try {
-      const orderField = query.orderBy === 'AWV' ? 'AWV' : 'fullname'; // Default to 'fullname' if orderBy is not specified
-    const sortOrder = query.order === 'asc' ? 'ASC' : 'DESC'; // Use 'asc' to set ascending order, otherwise descending
+      const orderField = query.orderBy === 'AWV' ? 'AWV' : 'fullname';
+      const sortOrder = query.order === 'asc' ? 'ASC' : 'DESC';
 
       return await this.patientRepository.find({
         where: {
