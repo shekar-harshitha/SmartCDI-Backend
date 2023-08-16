@@ -10,6 +10,7 @@ import { UsersModule } from './users/users.module';
 import { PatientsModule } from './patients/patients.module';
 import { VitalsModule } from './vitals/vitals.module';
 import { AuthModule } from './auth/auth.module';
+import { MedicationsModule } from './medications/medications.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { AuthModule } from './auth/auth.module';
     UsersModule,
     PatientsModule,
     VitalsModule,
+    MedicationsModule,
     AuthModule,
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
