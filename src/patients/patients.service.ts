@@ -26,7 +26,7 @@ export class PatientsService {
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i].trim();
 
-       // Skip empty rows
+      // Skip empty rows
       if (!row) continue;
       const rowValues = row.split(',');
 
@@ -43,10 +43,16 @@ export class PatientsService {
   async findPatientsByUserId(assignedId: string, query): Promise<Patient[]> {
     this.logger.log(`In Patient Service findByUserId ${assignedId}`);
     try {
+      const orderField = query.orderBy === 'AWV' ? 'AWV' : 'fullname'; // Default to 'fullname' if orderBy is not specified
+    const sortOrder = query.order === 'asc' ? 'ASC' : 'DESC'; // Use 'asc' to set ascending order, otherwise descending
+
       return await this.patientRepository.find({
         where: {
           assignedId,
           id: query.patientId,
+        },
+        order: {
+          [orderField]: sortOrder,
         },
         select: ['id', 'fullname', 'AWV', 'pcpName', 'providerName', 'dob', 'pcpNpi'],
       });
