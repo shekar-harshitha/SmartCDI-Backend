@@ -43,8 +43,8 @@ export class PatientsService {
   async findPatientsByUserId(assignedId: string, query): Promise<Patient[]> {
     this.logger.log(`In Patient Service findByUserId ${assignedId}`);
     try {
-      const orderField = query.orderBy === 'AWV' ? 'AWV' : 'fullname';
-      const sortOrder = query.order === 'asc' ? 'ASC' : 'DESC';
+      const orderField = query.orderBy === 'fullname' ? 'fullname' : 'AWV';
+      const sortOrder = query.order === 'desc' ? 'desc' : 'asc';
 
       return await this.patientRepository.find({
         where: {
