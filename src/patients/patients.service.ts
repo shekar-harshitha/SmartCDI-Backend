@@ -7,7 +7,7 @@ import * as fs from 'fs';
 import * as fastcsv from 'fast-csv';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
-import { CreatePatientDto } from './dto/create-patient.dto';
+import { CreatePatientDto, PatientDetailDto } from './dto/create-patient.dto';
 
 @Injectable()
 export class PatientsService {
@@ -40,10 +40,10 @@ export class PatientsService {
     return data;
   }
 
-  async findPatientsByUserId(assignedId: string, query): Promise<Patient[]> {
+  async findPatientsByUserId(assignedId: string, query: PatientDetailDto): Promise<Patient[]> {
     this.logger.log(`In Patient Service findByUserId ${assignedId}`);
     try {
-      const orderField = query.orderBy === 'fullname' ? 'fullname' : 'AWV';
+      const orderField = query.orderBy ? query.orderBy : 'AWV';
       const sortOrder = query.order === 'desc' ? 'desc' : 'asc';
 
       return await this.patientRepository.find({
