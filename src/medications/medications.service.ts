@@ -31,4 +31,34 @@ export class MedicationsService {
       throw new Error(error.message);
     }
   }
+
+  async getMedication(patientId: string) {
+    try {
+      this.logger.log(
+        `In Medication service get Medication detail for patient ${patientId}`,
+      );
+
+      return await this.medicationRepository.find({
+        where: {
+          patientId: patientId,
+        },
+        select: [
+          'id',
+          'name',
+          'strength',
+          'route',
+          'frequency',
+          'current',
+          'ammended',
+          'patientId',
+        ],
+      });
+    } catch (error) {
+      this.logger.error(
+        `In Medication Service get Medication detail for patient ${patientId} Error: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+  }
 }
