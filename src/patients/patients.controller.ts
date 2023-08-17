@@ -29,10 +29,7 @@ export class PatientController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAllPatients(@Req() req: any, @Query() query: PatientDetailDto,
-  @Query('orderBy') orderBy: 'fullName' | 'AWV' = 'fullName',
-  @Query('order') order: 'asc' | 'desc' = 'asc', 
-) {
+  findAllPatients(@Req() req: any, @Query() query: PatientDetailDto) {
     try {
       this.logger.log(
         `In Patient Controller findAllPatients asigned to that user id ${req.user.id}`,
