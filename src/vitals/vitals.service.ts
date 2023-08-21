@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Vital } from './entities/vital.entity';
 import { Repository } from 'typeorm';
@@ -17,6 +17,16 @@ export class VitalsService {
   async vitalMetaData(user, createVitalDto) {
     const createdBy = user.id;
     const bmi = createVitalDto.weight/(createVitalDto.height * createVitalDto.height);
+    let phase;
+    if(user.role === 'cdi') {
+      phase = Phase.CDI_PHASE;
+    } else if(user.role === 'provider') {
+      phase = Phase.PROVIDER_PHASE;
+    } else  if(user.role === 'auditor') {
+      phase = Phase.AUDITOR_PHASE;
+    } else {
+      phase = Phase.MANAGER_PHASE;
+    }
     const vitalMetaData = {
       createdBy,
       bmi
@@ -43,4 +53,35 @@ export class VitalsService {
       throw new Error(error.message);
     }
   }
+
+  async fetchingVitalsForPatient(patientId:string){   
+  try {
+    this.logger.log(
+      `In vital signs service get vitalsigns data for patient ${patientId}`,
+    );
+    return await this.vitalRepository.find({
+      where: {
+      patientId:patientId
+    },
+    select: [
+      'id',
+      'dos',
+      'hr',
+      'bp',
+      'height',
+      'weight',
+      'bmi',
+      'current',
+      'patientId'
+    ],
+  });
+  } catch (error) {
+    this.logger.error(
+      `In vital signs service get vitalsigns data for patient ${patientId} Error:  ${error.message}`,
+      error.stack,
+    );
+    throw new Error(error.message);
+  }
+ } 
 }
+

@@ -4,7 +4,9 @@ import {
   HttpException,
   HttpStatus,
   Inject,
+  Param,
   Post,
+  Get,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -41,4 +43,25 @@ export class VitalController {
       );
     }
   }
+
+  // @UseGuards(JwtAuthGuard)
+  @Get(':patientId')
+  getPatientVitalSign(@Param('patientId') patientId:string): Promise<any> {
+    try {
+      this.logger.log(
+        `In vital signs Controller get vitalsigns data for patient ${patientId}`,
+      );
+      return this.vitalsService.fetchingVitalsForPatient(patientId);
+    } catch (error) {
+      this.logger.error(
+        `In vital signs Controller get vitalsigns data for patient ${patientId} Error:  ${error.message}`,
+        error.stack,
+      );
+      throw new HttpException(
+        'Internal server error ',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+  }   
 }
+
