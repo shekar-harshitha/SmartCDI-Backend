@@ -36,8 +36,11 @@ export class CreatePatientDto {
   @IsDefined()
   @IsNotEmpty()
   assignedId: string;
+
 }
 
 export class PatientDetailDto {
   patientId: string;
+  orderBy: string;
+  order: string;
 }

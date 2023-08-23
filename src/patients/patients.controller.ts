@@ -25,7 +25,7 @@ export class PatientController {
     @Inject(LoggerService) private logger: LoggerService,
     private readonly patientsService: PatientsService,
     private readonly usersService: UsersService,
-  ) {}
+  ) { }
 
   @UseGuards(JwtAuthGuard)
   @Get()
@@ -34,9 +34,7 @@ export class PatientController {
       this.logger.log(
         `In Patient Controller findAllPatients asigned to that user id ${req.user.id}`,
       );
-      return this.patientsService.findPatientsByUserId(req.user.id, {
-        ...query,
-      });
+      return this.patientsService.findPatientsByUserId(req.user.id, query);
     } catch (error) {
       this.logger.error(
         `In Patient Controller error findAllPatients: ${error.message}`,

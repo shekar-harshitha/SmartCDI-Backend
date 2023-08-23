@@ -7,7 +7,7 @@ import * as fs from 'fs';
 import * as fastcsv from 'fast-csv';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
-import { CreatePatientDto } from './dto/create-patient.dto';
+import { CreatePatientDto, PatientDetailDto } from './dto/create-patient.dto';
 
 @Injectable()
 export class PatientsService {
@@ -15,7 +15,7 @@ export class PatientsService {
     @InjectRepository(Patient)
     private readonly patientRepository: Repository<Patient>,
     @Inject(LoggerService) private logger: LoggerService,
-  ) {}
+  ) { }
 
   // General csv file parser
   async csvFileParser(fileData: string): Promise<any[]> {
@@ -26,7 +26,7 @@ export class PatientsService {
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i].trim();
 
-       // Skip empty rows
+      // Skip empty rows
       if (!row) continue;
       const rowValues = row.split(',');
 
@@ -40,13 +40,19 @@ export class PatientsService {
     return data;
   }
 
-  async findPatientsByUserId(assignedId: string, query): Promise<Patient[]> {
+  async findPatientsByUserId(assignedId: string, query: PatientDetailDto): Promise<Patient[]> {
     this.logger.log(`In Patient Service findByUserId ${assignedId}`);
     try {
+      const orderField = query.orderBy ? query.orderBy : 'AWV';
+      const sortOrder = query.order === 'desc' ? 'desc' : 'asc';
+
       return await this.patientRepository.find({
         where: {
           assignedId,
           id: query.patientId,
+        },
+        order: {
+          [orderField]: sortOrder,
         },
         select: ['id', 'fullname', 'AWV', 'pcpName', 'providerName', 'dob', 'pcpNpi'],
       });
