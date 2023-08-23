@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Vital } from './entities/vital.entity';
 import { Repository } from 'typeorm';
@@ -43,4 +43,35 @@ export class VitalsService {
       throw new Error(error.message);
     }
   }
+
+  async fetchingVitalsForPatient(patientId:string){   
+  try {
+    this.logger.log(
+      `In vital signs service get vitalsigns data for patient ${patientId}`,
+    );
+    return await this.vitalRepository.find({
+      where: {
+      patientId:patientId
+    },
+    select: [
+      'id',
+      'dos',
+      'hr',
+      'bp',
+      'height',
+      'weight',
+      'bmi',
+      'current',
+      'patientId'
+    ],
+  });
+  } catch (error) {
+    this.logger.error(
+      `In vital signs service get vitalsigns data for patient ${patientId} Error:  ${error.message}`,
+      error.stack,
+    );
+    throw new Error(error.message);
+  }
+ } 
 }
+
