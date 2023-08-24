@@ -11,13 +11,15 @@ import {
   UseInterceptors,
   UploadedFile,
   Query,
+  Put
 } from '@nestjs/common';
 import { LoggerService } from '../logger.service';
 import { PatientsService } from './patients.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { CreatePatientDto, PatientDetailDto } from './dto/create-patient.dto';
+import { CreatePatientDto, PatientDetailDto, UpdatePatientDto } from './dto/create-patient.dto';
 import { UsersService } from 'src/users/users.service';
+import { Phase } from './entities/patient-phase.enum';
 
 @Controller('patient')
 export class PatientController {
@@ -57,17 +59,17 @@ export class PatientController {
       const patientData = await this.patientsService.csvFileParser(
         file.buffer.toString().trim(),
       );
-      const assigneeId = await this.usersService.fetchAssigneeId('cdi');
+      const assigneeId = await this.usersService.fetchAssigneeId(Phase.CDI_PHASE);
       const createPatientDtoArray: CreatePatientDto[] = patientData.map(
         (data) => ({
           fullname: data.fullname,
           firstName: data.firstName,
           lastName: data.lastName,
-          dob: data.dob,
+          dob: new Date(data.dob),
           pcpName: data.pcpName,
           pcpNpi: data.pcpNpi,
           providerName: data.providerName,
-          AWV: data.AWV,
+          AWV: new Date(data.AWV),
           assignedId: assigneeId,
         }),
       );
@@ -76,6 +78,30 @@ export class PatientController {
     } catch (error) {
       this.logger.error(
         `In Patient Controller error uploadPatientDetails: ${error.message}`,
+        error.stack,
+      );
+      throw new HttpException(
+        'Internal server error',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Put('updateAssignedId')
+  async updateAssignedId(@Body() updatePatientDto: UpdatePatientDto) {
+    try {
+      this.logger.log(
+        `In patient controller update assigned id for a patient: ${updatePatientDto.id}`,
+      );
+      if(updatePatientDto.status === Phase.CDI_PHASE) {
+        updatePatientDto.assignedId = await this.usersService.fetchProviderAssigneeId(Phase.PROVIDER_PHASE,updatePatientDto.pcpNpi);
+        updatePatientDto.status = Phase.PROVIDER_PHASE
+      }
+      return this.patientsService.updateAssignedId(updatePatientDto);
+    } catch (error) {
+      this.logger.error(
+        `In patient controller update assigned id for a patient: ${updatePatientDto.id}`,
         error.stack,
       );
       throw new HttpException(

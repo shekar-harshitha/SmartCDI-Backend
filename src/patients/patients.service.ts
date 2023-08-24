@@ -7,7 +7,7 @@ import * as fs from 'fs';
 import * as fastcsv from 'fast-csv';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
-import { CreatePatientDto, PatientDetailDto } from './dto/create-patient.dto';
+import { CreatePatientDto, PatientDetailDto, UpdatePatientDto } from './dto/create-patient.dto';
 
 @Injectable()
 export class PatientsService {
@@ -73,6 +73,21 @@ export class PatientsService {
     } catch (error) {
       this.logger.error(
         `In Patient Service error uploadPatientDetail: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+  }
+
+  async updateAssignedId(updatePatientDto: UpdatePatientDto) {
+    this.logger.log(
+      `In Patient service update assigned id for patient ${updatePatientDto.id}`,
+    );
+    try {
+      return await  this.patientRepository.update({id: updatePatientDto.id}, { assignedId: updatePatientDto.assignedId, status: updatePatientDto.status })
+    } catch (error) {
+      this.logger.error(
+        `In Patient service update assigned id for patient ${updatePatientDto.id} has Error: ${error.message}`,
         error.stack,
       );
       throw new Error(error.message);

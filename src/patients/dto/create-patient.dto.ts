@@ -15,7 +15,7 @@ export class CreatePatientDto {
 
   @IsDefined()
   @IsNotEmpty()
-  dob: string;
+  dob: Date;
 
   @IsDefined()
   @IsNotEmpty()
@@ -31,7 +31,7 @@ export class CreatePatientDto {
 
   @IsDefined()
   @IsNotEmpty()
-  AWV: string;
+  AWV: Date;
 
   @IsDefined()
   @IsNotEmpty()
@@ -43,4 +43,11 @@ export class PatientDetailDto {
   patientId: string;
   orderBy: string;
   order: string;
+}
+
+export class UpdatePatientDto {
+  id: string;
+  pcpNpi: string;
+  assignedId: string
+  status: string;
 }

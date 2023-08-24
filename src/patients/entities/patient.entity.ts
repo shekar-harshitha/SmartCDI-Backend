@@ -23,8 +23,8 @@ export class Patient {
   @Column()
   lastName: string;
 
-  @Column()
-  dob: string;
+  @Column({ type: 'date' })
+  dob: Date;
 
   @Column()
   pcpName: string;
@@ -35,8 +35,8 @@ export class Patient {
   @Column()
   providerName: string;
 
-  @Column()
-  AWV: string;
+  @Column({ type: 'date' })
+  AWV: Date;
 
   @Column()
   assignedId: string;
