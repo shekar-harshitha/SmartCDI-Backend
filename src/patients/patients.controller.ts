@@ -95,7 +95,6 @@ export class PatientController {
       );
       if(updatePatientDto.status === 'cdi') {
         updatePatientDto.assignedId = await this.usersService.fetchProviderAssigneeId('provider',updatePatientDto.pcpNpi);
-        console.log(updatePatientDto.assignedId)
         updatePatientDto.status = 'provider'
       }
       return this.patientsService.updateAssignedId(updatePatientDto);

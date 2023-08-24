@@ -80,7 +80,6 @@ export class PatientsService {
   }
 
   async updateAssignedId(updatePatientDto: UpdatePatientDto) {
-    console.log(updatePatientDto);
     this.logger.log(
       `In Patient service update assigned id for patient ${updatePatientDto.id}`,
     );
