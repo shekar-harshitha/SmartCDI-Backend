@@ -15,7 +15,7 @@ export class CreatePatientDto {
 
   @IsDefined()
   @IsNotEmpty()
-  dob: string;
+  dob: Date;
 
   @IsDefined()
   @IsNotEmpty()
@@ -31,7 +31,7 @@ export class CreatePatientDto {
 
   @IsDefined()
   @IsNotEmpty()
-  AWV: string;
+  AWV: Date;
 
   @IsDefined()
   @IsNotEmpty()

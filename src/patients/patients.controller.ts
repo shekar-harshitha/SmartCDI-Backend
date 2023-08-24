@@ -63,11 +63,11 @@ export class PatientController {
           fullname: data.fullname,
           firstName: data.firstName,
           lastName: data.lastName,
-          dob: data.dob,
+          dob: new Date(data.dob),
           pcpName: data.pcpName,
           pcpNpi: data.pcpNpi,
           providerName: data.providerName,
-          AWV: data.AWV,
+          AWV: new Date(data.AWV),
           assignedId: assigneeId,
         }),
       );

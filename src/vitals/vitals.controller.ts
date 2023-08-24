@@ -44,7 +44,7 @@ export class VitalController {
     }
   }
 
-  // @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard)
   @Get(':patientId')
   getPatientVitalSign(@Param('patientId') patientId:string): Promise<any> {
     try {
