@@ -19,6 +19,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CreatePatientDto, PatientDetailDto, UpdatePatientDto } from './dto/create-patient.dto';
 import { UsersService } from 'src/users/users.service';
+import { Phase } from './entities/patient-phase.enum';
 
 @Controller('patient')
 export class PatientController {
@@ -58,7 +59,7 @@ export class PatientController {
       const patientData = await this.patientsService.csvFileParser(
         file.buffer.toString().trim(),
       );
-      const assigneeId = await this.usersService.fetchAssigneeId('cdi');
+      const assigneeId = await this.usersService.fetchAssigneeId(Phase.CDI_PHASE);
       const createPatientDtoArray: CreatePatientDto[] = patientData.map(
         (data) => ({
           fullname: data.fullname,
@@ -93,9 +94,9 @@ export class PatientController {
       this.logger.log(
         `In patient controller update assigned id for a patient: ${updatePatientDto.id}`,
       );
-      if(updatePatientDto.status === 'cdi') {
-        updatePatientDto.assignedId = await this.usersService.fetchProviderAssigneeId('provider',updatePatientDto.pcpNpi);
-        updatePatientDto.status = 'provider'
+      if(updatePatientDto.status === Phase.CDI_PHASE) {
+        updatePatientDto.assignedId = await this.usersService.fetchProviderAssigneeId(Phase.PROVIDER_PHASE,updatePatientDto.pcpNpi);
+        updatePatientDto.status = Phase.PROVIDER_PHASE
       }
       return this.patientsService.updateAssignedId(updatePatientDto);
     } catch (error) {
