@@ -16,7 +16,7 @@ export class VitalsService {
 
   async vitalMetaData(user, createVitalDto) {
     const createdBy = user.id;
-    const bmi = createVitalDto.weight/(createVitalDto.height * createVitalDto.height);
+    const bmi = (createVitalDto.weight/(createVitalDto.height * createVitalDto.height)) * 703;
     const vitalMetaData = {
       createdBy,
       bmi

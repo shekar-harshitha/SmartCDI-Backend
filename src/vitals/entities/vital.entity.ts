@@ -19,8 +19,8 @@ export class Vital {
     }
   }
 
-  @Column()
-  dos: string;
+  @Column({ type: 'date' })
+  dos: Date;
 
   @Column()
   //BPM
@@ -31,11 +31,11 @@ export class Vital {
   bp: string;
 
   @Column('decimal', { precision: 6, scale: 2 })
-  //in meters
+  //in inches
   height: number;
 
   @Column('decimal', { precision: 6, scale: 2 })
-  //in kg
+  //in pounds
   weight: number;
 
   @Column('decimal', { precision: 8, scale: 4 })
