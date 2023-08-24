@@ -44,3 +44,10 @@ export class PatientDetailDto {
   orderBy: string;
   order: string;
 }
+
+export class UpdatePatientDto {
+  id: string;
+  pcpNpi: string;
+  assignedId: string
+  status: string;
+}

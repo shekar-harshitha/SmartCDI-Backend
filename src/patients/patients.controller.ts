@@ -11,12 +11,13 @@ import {
   UseInterceptors,
   UploadedFile,
   Query,
+  Put
 } from '@nestjs/common';
 import { LoggerService } from '../logger.service';
 import { PatientsService } from './patients.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { CreatePatientDto, PatientDetailDto } from './dto/create-patient.dto';
+import { CreatePatientDto, PatientDetailDto, UpdatePatientDto } from './dto/create-patient.dto';
 import { UsersService } from 'src/users/users.service';
 
 @Controller('patient')
@@ -76,6 +77,31 @@ export class PatientController {
     } catch (error) {
       this.logger.error(
         `In Patient Controller error uploadPatientDetails: ${error.message}`,
+        error.stack,
+      );
+      throw new HttpException(
+        'Internal server error',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Put('updateAssignedId')
+  async updateAssignedId(@Body() updatePatientDto: UpdatePatientDto) {
+    try {
+      this.logger.log(
+        `In patient controller update assigned id for a patient: ${updatePatientDto.id}`,
+      );
+      if(updatePatientDto.status === 'cdi') {
+        updatePatientDto.assignedId = await this.usersService.fetchProviderAssigneeId('provider',updatePatientDto.pcpNpi);
+        console.log(updatePatientDto.assignedId)
+        updatePatientDto.status = 'provider'
+      }
+      return this.patientsService.updateAssignedId(updatePatientDto);
+    } catch (error) {
+      this.logger.error(
+        `In patient controller update assigned id for a patient: ${updatePatientDto.id}`,
         error.stack,
       );
       throw new HttpException(
