@@ -4,7 +4,7 @@ import { LoggerService } from './logger.service';
 import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {cors:true});
   const logger = app.get(LoggerService);
   app.useLogger(logger);
   app.useGlobalPipes(new ValidationPipe)
