@@ -54,7 +54,7 @@ export class PatientsService {
         order: {
           [orderField]: sortOrder,
         },
-        select: ['id', 'fullname', 'AWV', 'pcpName', 'providerName', 'dob', 'pcpNpi'],
+        select: ['id', 'fullname', 'AWV', 'pcpName', 'providerName', 'dob', 'pcpNpi', 'status'],
       });
     } catch (error) {
       this.logger.error(
