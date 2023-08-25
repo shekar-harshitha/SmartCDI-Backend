@@ -16,7 +16,8 @@ export class VitalsService {
 
   async vitalMetaData(user, createVitalDto) {
     const createdBy = user.id;
-    const bmi = createVitalDto.weight/(createVitalDto.height * createVitalDto.height);
+    const height = createVitalDto.height * 12;
+    const bmi = (createVitalDto.weight/( height * height)) * 703;
     const vitalMetaData = {
       createdBy,
       bmi
@@ -49,22 +50,30 @@ export class VitalsService {
     this.logger.log(
       `In vital signs service get vitalsigns data for patient ${patientId}`,
     );
-    return await this.vitalRepository.find({
+    const vitals = await this.vitalRepository.find({
       where: {
-      patientId:patientId
-    },
-    select: [
-      'id',
-      'dos',
-      'hr',
-      'bp',
-      'height',
-      'weight',
-      'bmi',
-      'current',
-      'patientId'
-    ],
-  });
+        patientId: patientId
+      },
+      select: [
+        'id',
+        'dos',
+        'hr',
+        'bp',
+        'height',
+        'weight',
+        'bmi',
+        'current',
+        'patientId'
+      ],
+    });
+
+    // Convert decimal heights to feet and inches format
+    const vitalSign = vitals.map((vital) => ({
+      ...vital,
+      height: vital.height.toString().replace('.', "' ") + "''", // Assuming you have a function for conversion
+    }));
+
+    return vitalSign;
   } catch (error) {
     this.logger.error(
       `In vital signs service get vitalsigns data for patient ${patientId} Error:  ${error.message}`,

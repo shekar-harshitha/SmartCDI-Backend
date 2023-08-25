@@ -3,7 +3,7 @@ import { IsDefined, IsNotEmpty, IsNumber } from 'class-validator';
 export class CreateVitalDto {
   @IsDefined()
   @IsNotEmpty()
-  dos: string;
+  dos: Date;
 
   @IsDefined()
   @IsNotEmpty()
