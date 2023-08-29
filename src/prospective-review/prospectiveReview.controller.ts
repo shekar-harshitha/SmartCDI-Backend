@@ -70,5 +70,24 @@ import { CreatePRDto } from './dto/create-pr.dto';
       );
     }
   }
-}
-  
+
+  @UseGuards(JwtAuthGuard)
+  @Put(':patientId')
+  async updateStatus(@Param('patientId') patientId: string, @Body() status: object): Promise<any> {
+    try {
+      this.logger.log(
+        `In Prospective Review service get status for patient ${status}`,
+      );
+    const resultMessage = await this.prospectiveReviewsService.updateStatus(patientId, status["status"]);
+    
+    return 'Status updated successfully';
+    }
+  catch (error) {
+    this.logger.error(
+      `In Prospective Review service get status for patient ${status} Error: ${error.message}`,
+      error.stack,
+    );
+  throw new Error(error.message);
+   }
+ }
+}  

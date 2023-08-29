@@ -62,4 +62,22 @@ export class ProspectiveReviewsService {
     }
    }
 
-}
+   async updateStatus(patientId:string, status:boolean){
+    try {
+      this.logger.log(
+        `In Prospective Review service get status for patient ${status}`,
+      );
+    return await this.prospectiveReviewRepository.update({
+      patientId:patientId,
+    },{
+      providerConfirmation:status
+    })
+    }catch (error) {
+      this.logger.error(
+        `In Prospective Review service get status for patient ${status} Error: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+   }
+  }
