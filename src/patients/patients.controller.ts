@@ -98,6 +98,10 @@ export class PatientController {
         updatePatientDto.assignedId = await this.usersService.fetchProviderAssigneeId(Phase.PROVIDER_PHASE,updatePatientDto.pcpNpi);
         updatePatientDto.status = Phase.PROVIDER_PHASE
       }
+      else if(updatePatientDto.status === Phase.PROVIDER_PHASE){
+        updatePatientDto.assignedId = await this.usersService.fetchAssigneeId(Phase.AUDITOR_PHASE);
+        updatePatientDto.status = Phase.AUDITOR_PHASE
+      }
       return this.patientsService.updateAssignedId(updatePatientDto);
     } catch (error) {
       this.logger.error(
