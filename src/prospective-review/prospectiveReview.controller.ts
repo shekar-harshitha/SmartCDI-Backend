@@ -73,28 +73,28 @@ export class ProspectiveReviewController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Put(':patientId')
+  @Put(':id')
   async updateStatus(
-    @Param('patientId') patientId: string,
+    @Param('id') id: string,
     @Req() req: any,
     @Body() UpdatePRDto: UpdatePRDto,
   ): Promise<any> {
     try {
       console.log(UpdatePRDto)
       this.logger.log(
-        `In Prospective Review controller update status for patient ${patientId}`,
+        `In Prospective Review controller update status for ID ${id}`,
       );
       const user = req.user;
       UpdatePRDto.updatedBy = user.id;
       const resultMessage = await this.prospectiveReviewsService.updateStatus(
-        patientId,
+        id,
         UpdatePRDto,
       );
 
       return 'Status updated successfully';
     } catch (error) {
       this.logger.error(
-        `In Prospective Review controller update status for patient ${patientId} Error: ${error.message}`,
+        `In Prospective Review controller update status for ID ${id} Error: ${error.message}`,
         error.stack,
       );
       throw new Error(error.message);

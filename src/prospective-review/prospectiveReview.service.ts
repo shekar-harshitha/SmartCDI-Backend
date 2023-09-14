@@ -63,14 +63,14 @@ export class ProspectiveReviewsService {
     }
   }
 
-  async updateStatus(patientId: string, UpdatePRDto: UpdatePRDto) {
+  async updateStatus(id: string, UpdatePRDto: UpdatePRDto) {
     try {
       this.logger.log(
-        `In Prospective Review service update status for patient ${patientId}`,
+        `In Prospective Review service update status for ID ${id}`,
       );
       return await this.prospectiveReviewRepository.update(
         {
-          patientId: patientId,
+          id: id,
         },
         {
           providerConfirmation:
@@ -81,7 +81,7 @@ export class ProspectiveReviewsService {
       );
     } catch (error) {
       this.logger.error(
-        `In Prospective Review service update status for patient ${patientId} Error: ${error.message}`,
+        `In Prospective Review service update status for ID ${id} Error: ${error.message}`,
         error.stack,
       );
       throw new Error(error.message);
