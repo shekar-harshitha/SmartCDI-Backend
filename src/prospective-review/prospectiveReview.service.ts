@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { LoggerService } from 'src/logger.service';
 import { ProspectiveReview } from './entities/prospectiveReview.entity';
 import { CreatePRDto } from './dto/create-pr.dto';
+import { UpdatePRDto } from './dto/update-pr.dto';
 
 @Injectable()
 export class ProspectiveReviewsService {
@@ -31,28 +32,28 @@ export class ProspectiveReviewsService {
     }
   }
 
-  async fetchPRDatatForPatient(patientId:string){   
+  async fetchPRDatatForPatient(patientId: string) {
     try {
       this.logger.log(
         `In Prospective Review service get PR data for patient ${patientId}`,
       );
       return await this.prospectiveReviewRepository.find({
         where: {
-        patientId:patientId
-      },
-      select: [
-        'id',
-        'icdCode',
-        'diagnosticStatement',
-        'hccV24',
-        'hccV28',
-        'providerNotes',
-        'providerConfirmation',
-        'providerNotes',
-        'supportDocument',
-        'patientId'
-      ],
-    });
+          patientId: patientId,
+        },
+        select: [
+          'id',
+          'icdCode',
+          'diagnosticStatement',
+          'hccV24',
+          'hccV28',
+          'providerNotes',
+          'providerConfirmation',
+          'providerNotes',
+          'supportDocument',
+          'patientId',
+        ],
+      });
     } catch (error) {
       this.logger.error(
         `In Prospective Review service get PR data for patient ${patientId} Error:  ${error.message}`,
@@ -60,6 +61,30 @@ export class ProspectiveReviewsService {
       );
       throw new Error(error.message);
     }
-   }
+  }
 
+  async updateStatus(id: string, UpdatePRDto: UpdatePRDto) {
+    try {
+      this.logger.log(
+        `In Prospective Review service update status for ID ${id}`,
+      );
+      return await this.prospectiveReviewRepository.update(
+        {
+          id: id,
+        },
+        {
+          providerConfirmation:
+            UpdatePRDto.providerConfirmation == 'yes' ? true : false,
+          updatedBy: UpdatePRDto.updatedBy,
+          providerNotes: UpdatePRDto.providerNotes,
+        },
+      );
+    } catch (error) {
+      this.logger.error(
+        `In Prospective Review service update status for ID ${id} Error: ${error.message}`,
+        error.stack,
+      );
+      throw new Error(error.message);
+    }
+  }
 }
